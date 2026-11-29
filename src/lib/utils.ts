@@ -69,9 +69,14 @@ export function createValidationSchema(
       case "string":
       default:
         if (isRequired) {
-          fieldSchema = z.string().min(1, {
-            message: `${property.name} is required`,
-          });
+          fieldSchema = z
+            .string({
+              error: (issue) =>
+                issue.input === undefined ? "Required" : undefined,
+            })
+            .min(1, {
+              message: `${property.name} is required`,
+            });
         } else {
           fieldSchema = z.string().optional();
         }
@@ -129,7 +134,12 @@ export function createValidationSchemaFromRawSchema(
       case "string":
       default:
         if (isFieldRequired) {
-          fieldSchema = z.string().min(1, { message: `${name} is required` });
+          fieldSchema = z
+            .string({
+              error: (issue) =>
+                issue.input === undefined ? "Required" : undefined,
+            })
+            .min(1, { message: `${name} is required` });
         } else {
           fieldSchema = z.string().optional();
         }
