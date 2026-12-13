@@ -129,7 +129,7 @@ describe("Form", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByText("Expected number, received nan"),
+        screen.getByText("Invalid input: expected number, received NaN"),
       ).toBeInTheDocument();
     });
   });
